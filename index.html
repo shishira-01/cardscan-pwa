@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CardScan — AI Business Card Reader</title>
-  <meta name="description" content="Scan business cards with your camera and let AI extract contact details instantly. Search, export and save contacts to your phone.">
-  <meta name="theme-color" content="#4F46E5">
+  <title>CardScan — Business Card Scanner</title>
+  <meta name="description" content="Scan business cards, capture contact details instantly with AI, and manage leads and follow-ups.">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A1020" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icons/favicon.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,11 +18,12 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div id="app">
     <header class="appbar" id="appbar">
       <div class="appbar-inner">
         <button class="icon-btn" id="backBtn" data-act="back" aria-label="Back" hidden></button>
-        <div class="brand" id="brand">
+        <div class="brand" id="brand" translate="no">
           <img src="icons/icon-192.png" alt="" width="32" height="32">
           <span>CardScan</span>
         </div>
@@ -31,19 +34,19 @@
 
     <main id="main" tabindex="-1"></main>
 
-    <nav class="tabbar" id="tabbar" aria-label="Primary">
-      <button class="tab" data-tab="scan"></button>
-      <button class="tab" data-tab="contacts"></button>
-      <button class="tab" data-tab="settings"></button>
-    </nav>
+    <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
   </div>
 
   <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
   <input type="file" id="fileInput" accept="image/*" hidden>
+  <input type="file" id="batchInput" accept="image/*" multiple hidden>
+  <input type="file" id="restoreInput" accept="application/json,.json" hidden>
 
   <div id="overlay"></div>
-  <div id="toasts" aria-live="polite"></div>
+  <div id="toasts" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="icons.js"></script>
+  <script src="vendor/qrcode.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

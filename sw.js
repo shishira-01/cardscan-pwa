@@ -1,10 +1,13 @@
 // CardScan service worker: network-first for the app shell, cached copy when offline.
-const CACHE = 'cardscan-v1.0.0';
+const CACHE = 'cardscan-v2.0.0';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './icons.js',
+  './vendor/qrcode.js',
+  './fonts/PlusJakartaSans.woff2',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
