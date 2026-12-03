@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CardScan — AI Business Card Reader</title>
+  <meta name="description" content="Scan business cards with your camera and let AI extract contact details instantly. Search, export and save contacts to your phone.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CardScan">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="appbar" id="appbar">
+      <div class="appbar-inner">
+        <button class="icon-btn" id="backBtn" data-act="back" aria-label="Back" hidden></button>
+        <div class="brand" id="brand">
+          <img src="icons/icon-192.png" alt="" width="32" height="32">
+          <span>CardScan</span>
+        </div>
+        <h1 class="appbar-title" id="appbarTitle" hidden></h1>
+        <div class="appbar-actions" id="appbarActions"></div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1"></main>
+
+    <nav class="tabbar" id="tabbar" aria-label="Primary">
+      <button class="tab" data-tab="scan"></button>
+      <button class="tab" data-tab="contacts"></button>
+      <button class="tab" data-tab="settings"></button>
+    </nav>
+  </div>
+
+  <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+  <input type="file" id="fileInput" accept="image/*" hidden>
+
+  <div id="overlay"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
